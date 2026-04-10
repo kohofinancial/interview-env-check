@@ -130,6 +130,24 @@ Check `docker compose logs` for details.
 
 Run `go mod download` to fetch tool dependencies, then retry.
 
+## Verify Your Coding Assistant
+
+We expect you to use a coding assistant during the interview (e.g. Claude
+Code, GitHub Copilot, Cursor, aider, or similar). We are agnostic about which
+one — use whatever you are most comfortable with.
+
+`make check` cannot detect this automatically, so please verify it manually by
+trying this quick exercise against the repo:
+
+1. Start the service: `make start`
+2. Ask your coding assistant to add a `GET /ping` endpoint to `main.go` that
+   returns `{"message": "pong"}`
+3. Rebuild and test: `make start && curl http://localhost:8888/ping`
+4. Clean up: `make stop`
+
+If your assistant can read the code, suggest changes, and help you iterate,
+you are all set.
+
 ## Other Make Targets
 
 ```sh

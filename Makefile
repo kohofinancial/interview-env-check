@@ -194,4 +194,8 @@ check-summary:
 		grep '^FAIL' $(RESULT_FILE) | sed 's/^FAIL /    ✗ /'; \
 	fi
 	@echo '══════════════════════════════════════════════'
+	@echo ''
+	@printf '\033[33m  Note:\033[0m Please also verify your coding assistant\n'
+	@echo '  is working with this repo. See README.md for a'
+	@echo '  quick exercise to confirm.'
 	@rm -f $(RESULT_FILE)
