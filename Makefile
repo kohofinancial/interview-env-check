@@ -80,11 +80,11 @@ check-tools:
 	@echo '── Tool checks ──'
 	@$(CHECK_HELPERS) \
 	if command -v go >/dev/null 2>&1; then \
-		ver=$$(go version | grep -oE 'go1\.[0-9]+'); \
-		if [ "$$ver" = "go1.25" ]; then \
-			pass "Go $$(go version | grep -oE 'go[0-9.]+')"; \
+		minor=$$(go version | grep -oE 'go1\.([0-9]+)' | grep -oE '[0-9]+$$'); \
+		if [ "$$minor" -ge 21 ] 2>/dev/null; then \
+			pass "Go $$(go version | grep -oE 'go[0-9.]+') (1.25.x will be downloaded automatically)"; \
 		else \
-			fail "Go version" "need go1.25.x, found $$ver"; \
+			fail "Go version" "need go1.21+, found $$(go version | grep -oE 'go[0-9.]+')"; \
 		fi; \
 	else \
 		fail "Go" "not installed"; \

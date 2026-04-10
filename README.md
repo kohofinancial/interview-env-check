@@ -19,7 +19,7 @@ image pulls).
 
 | Check | What it verifies |
 |---|---|
-| Go | Go 1.25.x is installed |
+| Go | Go 1.21+ is installed (1.25.x is downloaded automatically) |
 | Docker | Docker is installed and the daemon is running |
 | Docker Compose | `docker compose` (v2) CLI is available |
 | Make | GNU Make is installed |
@@ -36,13 +36,17 @@ image pulls).
 
 ### Go version is wrong
 
-Install Go 1.25.8 from https://go.dev/dl/. If you use a version manager:
+You need Go 1.21 or newer. Go 1.21+ automatically downloads the exact version
+required by the project (1.25.8), so you do not need to install that version
+yourself.
+
+Install or update Go from https://go.dev/dl/. If you use a version manager:
 
 - **goenv**: `goenv install 1.25.8 && goenv local 1.25.8`
 - **asdf**: `asdf install golang 1.25.8 && asdf local golang 1.25.8`
-- **homebrew** (macOS): `brew install go@1.25`
+- **homebrew** (macOS): `brew install go`
 
-Verify: `go version` should show `go1.25.x`.
+Verify: `go version` should show `go1.21` or newer.
 
 ### Docker is not installed or not running
 
