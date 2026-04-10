@@ -4,6 +4,13 @@ Verify that your development environment has all the tools needed for the
 KOHO pair-programming interview. Run this **before** your scheduled interview
 to surface any issues early.
 
+## Windows Users
+
+This project requires a Unix-like environment. If you are on Windows, please
+use [WSL (Windows Subsystem for Linux)](https://learn.microsoft.com/en-us/windows/wsl/install)
+and run all commands from within your WSL terminal. Install Docker Desktop with
+the WSL 2 backend enabled.
+
 ## Quick Start
 
 ```sh
