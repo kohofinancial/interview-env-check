@@ -1,0 +1,20 @@
+services:
+  env-check:
+    image: interview-env-check-build
+    build:
+      context: .
+      target: prod
+      args:
+        go_version: $GOVERSION
+        registry: $PULL_REGISTRY
+    profiles:
+      - service
+    environment:
+      TZ: America/Toronto
+    ports:
+      - 8888:8888
+    volumes:
+      - env-check-pkg-mod:/go/pkg/mod
+      - ${GOCACHE:-/tmp/nonempty}:/root/.cache/go-build
+volumes:
+  env-check-pkg-mod:
